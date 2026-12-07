@@ -1,0 +1,351 @@
+/* Wish You Were Here project - styles */
+
+:root {
+  --bg: #141210;
+  --text: #ece4d6;
+  --muted: #9a9083;
+  --accent: #e0563f;
+  --line: #2e2a25;
+  --box: #1e1b18;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 18px;
+  line-height: 1.65;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+  line-height: 1.15;
+}
+
+a {
+  color: var(--accent);
+}
+
+/* header */
+header {
+  background: radial-gradient(ellipse at 30% 20%, #3a1e17 0%, #141210 70%);
+  color: #f5f1ea;
+  min-height: 70vh;
+  display: flex;
+  align-items: flex-end;
+  padding: 90px 20px 70px;
+  text-align: left;
+}
+
+header .inner {
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 0 20px;
+  animation: rise 1.4s ease-out both;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: none; }
+}
+
+header h1 {
+  font-size: clamp(40px, 7vw, 68px);
+  margin: 0 0 16px;
+}
+
+header .byline {
+  color: #b9b2a7;
+  font-size: 15px;
+  margin: 0;
+}
+
+/* sticky nav */
+nav {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  background: rgba(20, 18, 16, 0.92);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+  overflow-x: auto;
+  white-space: nowrap;
+}
+
+nav ul {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+  list-style: none;
+  display: flex;
+  gap: 22px;
+}
+
+nav a {
+  display: inline-block;
+  padding: 14px 0;
+  font-size: 15px;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+}
+
+nav a.active,
+nav a:hover {
+  color: var(--text);
+  border-bottom-color: var(--accent);
+}
+
+/* main content column */
+main {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+section {
+  padding: 70px 0 30px;
+  border-bottom: 1px solid var(--line);
+}
+
+section:last-of-type {
+  border-bottom: none;
+}
+
+h2 {
+  color: #f5ede0;
+  font-size: clamp(30px, 5vw, 42px);
+  margin: 0 0 20px;
+}
+
+h3 {
+  font-size: 26px;
+  margin: 36px 0 8px;
+}
+
+/* fade in sections as you scroll (only when JS adds the class) */
+.js .fade {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s, transform 0.6s;
+}
+
+.js .fade.show {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  header .inner { animation: none; }
+  .js .fade {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* placeholder for my own writing */
+.todo {
+  background: #fff4c2;
+  border-left: 4px solid #e0b400;
+  padding: 10px 14px;
+  font-size: 16px;
+  color: #5c4a00;
+}
+
+/* quotes */
+blockquote {
+  margin: 24px 0;
+  padding: 4px 0 4px 20px;
+  border-left: 3px solid var(--accent);
+  font-family: Georgia, serif;
+  font-size: 21px;
+  line-height: 1.45;
+}
+
+blockquote footer {
+  font-family: -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  color: var(--muted);
+  margin-top: 6px;
+}
+
+.note {
+  font-size: 15px;
+  color: var(--muted);
+}
+
+/* timeline */
+.timeline {
+  list-style: none;
+  padding: 0;
+  margin: 24px 0;
+  border-left: 2px solid var(--accent);
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 22px 24px;
+}
+
+.timeline li::before {
+  content: "";
+  position: absolute;
+  left: -7px;
+  top: 8px;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.timeline .year {
+  font-family: Georgia, serif;
+  font-size: 24px;
+  display: block;
+}
+
+/* two column lists */
+.two-col {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.two-col ul {
+  padding-left: 20px;
+}
+
+.struck li {
+  text-decoration: line-through;
+  color: var(--muted);
+}
+
+/* stakeholder table + clinical vs lyric table */
+.table-wrap {
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 16px;
+  margin: 20px 0;
+}
+
+th, td {
+  text-align: left;
+  vertical-align: top;
+  padding: 10px 8px;
+  border-bottom: 1px solid var(--line);
+}
+
+th {
+  background: var(--box);
+}
+
+.lyric {
+  font-family: Georgia, serif;
+  font-size: 19px;
+}
+
+.toggle {
+  white-space: nowrap;
+  font-size: 15px;
+  padding: 8px 14px;
+  border: 1px solid var(--text);
+  background: transparent;
+  color: var(--text);
+  border-color: var(--accent);
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.toggle:hover {
+  background: var(--box);
+}
+
+/* thesis */
+.thesis {
+  border-left: 4px solid var(--accent);
+  font-family: Georgia, serif;
+  font-size: 24px;
+  line-height: 1.45;
+  background: var(--box);
+  padding: 24px;
+}
+
+/* references (hanging indent like APA) */
+.references p {
+  padding-left: 2em;
+  text-indent: -2em;
+  font-size: 16px;
+  overflow-wrap: anywhere;
+}
+
+.site-footer {
+  text-align: center;
+  font-size: 14px;
+  color: var(--muted);
+  padding: 40px 20px;
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 17px;
+  }
+  header {
+    padding: 60px 20px 50px;
+  }
+  .two-col {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+/* small extras for the dark look */
+blockquote {
+  background: var(--box);
+  padding: 14px 20px;
+}
+
+section h2::after {
+  content: "";
+  display: block;
+  width: 48px;
+  height: 3px;
+  margin-top: 14px;
+  background: var(--accent);
+}
+
+::selection {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* YouTube player */
+.player {
+  margin: 10px 0 30px;
+}
+
+.video {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid var(--line);
+}
+
+.video iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
